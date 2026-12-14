@@ -85,5 +85,6 @@ private*
 
 # Claude Code local memory / session data
 **/.claude/*
-# Shared agent skills are versioned (root only)
+# Shared agent skills and path-scoped rules are versioned (root only)
 !/.claude/skills/
+!/.claude/rules/

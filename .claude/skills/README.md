@@ -6,7 +6,7 @@ except this README is byte-identical to upstream `skills/<name>/` (and `LICENSE`
 here; refresh from upstream instead.
 
 Claude Code loads `.claude/skills/` as project skills, and GitHub Copilot (cloud agent, CLI, VS Code
-agent mode) reads it too. Where a skill disagrees with `CLAUDE.md` ("Vendored Agent Skills"), the
+agent mode) reads it too. Where a skill disagrees with `AGENTS.md` ("Vendored agent skills"), the
 repo's rules win.
 
 Not vendored:
