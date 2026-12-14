@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **The prebuilt macOS binary needs macOS 15 or later.** Since the build moved to the `macos-15` runner, the bundled Homebrew libraries carry a 15.0 deployment target: the v2.0.0 release run measured `Minimum macOS: 15.0`. README's Homebrew heading now says macOS 15+. `pip install drop2md` is unaffected.
+- **Agent instructions live in `AGENTS.md`.** `CLAUDE.md` is now the single line `@AGENTS.md`, and AGENTS.md keeps only the build, test, lint and audit commands and the vendored-skill rules. The environment-variable table and the PPTX/XLSX dependency notes moved to README, and the add-a-converter steps to `.claude/rules/converters.md`, corrected to the current `convert(path, output_dir)` signature and the `_MIME_MAP`/`_EXT_MAP` registries.
 
 ## [2.0.0] — 2026-11-24
 

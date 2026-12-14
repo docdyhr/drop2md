@@ -103,6 +103,18 @@ model    = "qwen3.5:latest"
 
 See [`config.toml.example`](config.toml.example) for all options.
 
+Environment variables override the config file, but only when set to a non-empty value (an empty one leaves the config value in place):
+
+| Variable | Overrides |
+|---|---|
+| `DROP2MD_CONFIG` | Config file path (default `./config.toml`) |
+| `DROP2MD_WATCH_DIR`, `DROP2MD_OUTPUT_DIR` | `[paths] watch_dir`, `output_dir` |
+| `DROP2MD_OLLAMA_ENABLED` | `[ollama] enabled`: AI enhancement for any provider (`1`, `true`, `yes`) |
+| `DROP2MD_ENHANCE_PROVIDER` | `[ollama] provider`: `ollama`, `openai`, `gemini` or `hf` |
+| `DROP2MD_ENHANCE_API_KEY` | `[ollama] api_key` (see the key order under [Optional AI Enhancement](#optional-ai-enhancement)) |
+| `DROP2MD_VAULT_DIR` | `[output] vault_dir` |
+| `DROP2MD_LOG_LEVEL` | Log level (default `INFO`) |
+
 ## macOS Service
 
 ```bash
@@ -179,8 +191,8 @@ quality: high
 |---|---|---|
 | PDF | Marker / Docling / pdfplumber | Tiered fallback; scanned PDFs detected automatically |
 | DOCX | MarkItDown / Pandoc | Tables, headings preserved |
-| PPTX | MarkItDown | Slide text + notes |
-| XLSX | MarkItDown | Multiple sheets as tables |
+| PPTX | MarkItDown | Slide text + notes; needs python-pptx (`[office-images]`) besides `[office]` |
+| XLSX | MarkItDown | Multiple sheets as tables; needs openpyxl and pandas, which no extra declares |
 | HTML | html2text / Pandoc | Links preserved |
 | EPUB | Pandoc | Chapter structure |
 | PNG/JPG | pytesseract + AI caption | OCR + optional AI description |
@@ -224,7 +236,7 @@ All providers fall back gracefully — a missing key or offline service never bl
 
 ## Development
 
-See [CLAUDE.md](CLAUDE.md) for the full developer guide.
+See [AGENTS.md](AGENTS.md) for the developer and agent guide.
 
 | Document | Contents |
 |---|---|
