@@ -5,7 +5,7 @@ User docs: `README.md`. Test reference and the pre-release smoke checklist: `doc
 ## Commands
 
 ```bash
-source .venv/bin/activate          # or: direnv allow
+python3 -m venv .venv && source .venv/bin/activate   # later: direnv allow
 pip install -e ".[dev,test]"
 
 pytest                             # coverage floor is in pytest.ini
