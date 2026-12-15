@@ -39,6 +39,9 @@ jobs:
       - name: Type check with mypy
         run: mypy --package drop2md --ignore-missing-imports
 
+      - name: Security lint with bandit
+        run: bandit -c pyproject.toml --severity-level medium -r src/
+
       - name: Run tests
         run: pytest -m "not slow and not network and not ollama"
 
