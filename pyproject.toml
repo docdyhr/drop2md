@@ -177,4 +177,4 @@ convention = "google"
 [tool.bandit]
 exclude_dirs = ["tests"]
 skips = ["B101", "B404", "B603", "B607", "B311"]
-severity = "medium"
+# bandit ignores a severity key here: pass --severity-level medium on the command line.
