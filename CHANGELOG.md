@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **The documented bandit command passes again.** `AGENTS.md` and `docs/testing.md` ran `bandit -r src/`, which does not read `pyproject.toml` without `-c`, so it reported 34 Low-severity findings that `[tool.bandit]` skips and exited 1. Both now run `bandit -c pyproject.toml --severity-level medium -r src/`, which exits 0. The `severity = "medium"` key in `[tool.bandit]` is removed: bandit never read it, and the flag now does its job.
+- **The documented bandit command now passes.** `AGENTS.md` and `docs/testing.md` ran `bandit -r src/`, which does not read `pyproject.toml` without `-c`, so it reported 34 Low-severity findings and exited 1. Both now run `bandit -c pyproject.toml --severity-level medium -r src/`, which exits 0 (checked with bandit 1.7.5, the dev floor, and 1.9.4): `-c` drops the 33 findings `[tool.bandit]` skips, and `--severity-level medium` hides the remaining Low B110. The `severity = "medium"` key in `[tool.bandit]` is removed: bandit never read it, and the flag now does its job.
 
 ### CI
 
