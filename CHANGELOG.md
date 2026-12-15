@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `ruff` 0.17.6 → 0.17.7 at all three pin sites (`dev` and `all` extras, `ruff-pre-commit` hook `rev`). Dependabot's #77 moved only `pyproject.toml`, and the pin-parity test failed it.
 
+### Removed
+
+- Removed unused internal code (dead-code sweep): the unused `shutil` and `tempfile` imports in `tests/conftest.py`, and the `tomli; python_version < '3.11'` entries in the `dev` and `test` extras, which never install under `requires-python >= 3.11`.
+
 ## [2.0.0] — 2026-11-24
 
 ### Added
