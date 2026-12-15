@@ -475,7 +475,7 @@ ruff check src/ tests/
 mypy --package drop2md --ignore-missing-imports
 
 # 4. Security audit
-bandit -r src/
+bandit -c pyproject.toml --severity-level medium -r src/
 pip-audit
 
 # 5. CLI smoke test

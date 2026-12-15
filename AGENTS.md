@@ -16,7 +16,7 @@ ruff check src/ tests/
 ruff format src/ tests/
 mypy --package drop2md --ignore-missing-imports   # as CI runs it; a bare `mypy src/` errors here
 
-bandit -r src/
+bandit -c pyproject.toml --severity-level medium -r src/   # bandit reads pyproject.toml only with -c
 pip-audit
 ```
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The documented bandit command passes again.** `AGENTS.md` and `docs/testing.md` ran `bandit -r src/`, which does not read `pyproject.toml` without `-c`, so it reported 34 Low-severity findings that `[tool.bandit]` skips and exited 1. Both now run `bandit -c pyproject.toml --severity-level medium -r src/`, which exits 0. The `severity = "medium"` key in `[tool.bandit]` is removed: bandit never read it, and the flag now does its job.
+
 ### CI
 
 - **Dependabot auto-merge.** New `.github/workflows/dependabot-auto-merge.yml`, a thin caller of `docdyhr/.github/.github/workflows/dependabot-auto-merge.yml` at `v1.1.0` (pinned by commit SHA) on `pull_request`. Patch updates and minor updates of development dependencies get auto-merge once the required checks on `main` pass; majors get the `needs-human` label; anything else, and any `ruff` update, waits for review. It never approves, and it enables nothing while `main` has no required status check. Needs "Allow auto-merge" turned on in the repo settings.
