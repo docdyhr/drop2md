@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Dependencies
 
-- `ruff` 0.17.6 → 0.17.7 at all three pin sites (`dev` and `all` extras, `ruff-pre-commit` hook `rev`). Dependabot's #77 moved only `pyproject.toml`, and the pin-parity test failed it.
+- `ruff` 0.17.6 → 0.17.8 at all three pin sites (`dev` and `all` extras, `ruff-pre-commit` hook `rev`). Dependabot's #77 (0.17.7) and #84 (0.17.8) moved only `pyproject.toml`, and the pin-parity test failed both.
 
 ### Removed
 
