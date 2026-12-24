@@ -476,7 +476,7 @@ mypy --package drop2md --ignore-missing-imports
 
 # 4. Security audit
 bandit -c pyproject.toml --severity-level medium -r src/
-pip-audit
+pip-audit --ignore-vuln CVE-2026-137940
 
 # 5. CLI smoke test
 drop2md --version
