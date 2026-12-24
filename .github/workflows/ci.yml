@@ -72,5 +72,8 @@ jobs:
           pip install --upgrade pip
           pip install -e ".[dev,test,pdf-light,office,ocr]"
 
+      # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9): ImageMath division can crash Pillow
+      # <= 13.0.0. No fixed release exists, and drop2md never calls ImageMath.
+      # Remove the flag here, in AGENTS.md and in docs/testing.md once Pillow ships a fix.
       - name: Audit dependencies with pip-audit
-        run: pip-audit
+        run: pip-audit --ignore-vuln CVE-2026-137940

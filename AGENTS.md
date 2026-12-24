@@ -17,7 +17,7 @@ ruff format src/ tests/
 mypy --package drop2md --ignore-missing-imports   # as CI runs it; a bare `mypy src/` errors here
 
 bandit -c pyproject.toml --severity-level medium -r src/   # bandit reads pyproject.toml only with -c
-pip-audit
+pip-audit --ignore-vuln CVE-2026-137940   # as CI runs it; ci.yml says why and when to drop the flag
 ```
 
 ## Vendored agent skills (`.claude/skills/`)
