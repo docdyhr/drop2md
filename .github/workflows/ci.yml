@@ -25,9 +25,27 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install system dependencies
+        # The runner's Ubuntu mirror sometimes trickles: this step normally takes 13 s but
+        # has taken 25 minutes. Cut a slow download off and try again (apt resumes partial
+        # package files). Only the download is timed, so dpkg is never killed mid-install, and the
+        # last try has no limit, so a mirror that stays slow still finishes.
         run: |
-          sudo apt-get update
-          sudo apt-get install -y pandoc tesseract-ocr libmagic1
+          packages="pandoc tesseract-ocr libmagic1"
+          fetched=false
+          # shellcheck disable=SC2086 # $packages splits into one argument per package
+          for attempt in 1 2; do
+            if sudo timeout -k 10 120 apt-get update &&
+              sudo timeout -k 10 120 apt-get install -y --download-only $packages; then
+              fetched=true
+              break
+            fi
+            echo "::warning::Package download attempt $attempt failed or was cut off after 120 s"
+          done
+          if [ "$fetched" = false ]; then
+            sudo apt-get update || echo "::warning::Index refresh failed; installing with the index at hand"
+          fi
+          # shellcheck disable=SC2086
+          sudo apt-get install -y $packages
 
       - name: Install Python dependencies
         run: |
